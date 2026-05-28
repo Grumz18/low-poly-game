@@ -1,4 +1,9 @@
 ﻿<Solution>
+  <Project Path="LowPolyGame.Core.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="LowPolyGame.Gameplay.csproj" />
+  <Project Path="LowPolyGame.Utils.csproj" />
+  <Project Path="LowPolyGame.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="LowPolyGame.UI.csproj" />
 </Solution>
