@@ -2,7 +2,8 @@
     "name": "LowPolyGame.Gameplay",
     "rootNamespace": "LowPolyGame.Gameplay",
     "references": [
-        "LowPolyGame.Core"
+        "LowPolyGame.Core",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
