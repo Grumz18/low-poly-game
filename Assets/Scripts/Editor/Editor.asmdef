@@ -1,0 +1,21 @@
+{
+    "name": "LowPolyGame.Editor",
+    "rootNamespace": "LowPolyGame.Editor",
+    "references": [
+        "LowPolyGame.Core",
+        "LowPolyGame.Gameplay",
+        "LowPolyGame.UI",
+        "LowPolyGame.Utils"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,16 @@
+{
+    "name": "LowPolyGame.UI",
+    "rootNamespace": "LowPolyGame.UI",
+    "references": [
+        "LowPolyGame.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
