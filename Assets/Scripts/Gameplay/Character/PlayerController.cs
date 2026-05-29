@@ -29,11 +29,15 @@ namespace LowPolyGame.Gameplay.Character
 
         public bool IsGrounded => characterController.isGrounded;
 
-        public bool HasMovementInput => InputProvider.Movement.sqrMagnitude > MovementInputThreshold;
+        public bool HasMovementInput => InputProvider.MovementDirection.sqrMagnitude > MovementInputThreshold;
 
         public bool JumpPressed => InputProvider.JumpPressed;
 
         public float VerticalVelocity { get; private set; }
+
+        public Vector3 CurrentVelocity { get; private set; }
+
+        public float MoveSpeed => moveSpeed;
 
         private IInputProvider InputProvider => inputProvider;
 
@@ -109,12 +113,17 @@ namespace LowPolyGame.Gameplay.Character
 
         public void Move(float deltaTime)
         {
-            Vector2 input = InputProvider.Movement;
-            Vector3 horizontalMovement = new Vector3(input.x, 0f, input.y);
+            Move(InputProvider.MovementDirection, deltaTime);
+        }
 
-            if (horizontalMovement.sqrMagnitude > 1f)
+        public void Move(Vector3 cameraRelativeMovement, float deltaTime)
+        {
+            Vector3 horizontalMovement = cameraRelativeMovement;
+            horizontalMovement.y = 0f;
+
+            if (horizontalMovement.sqrMagnitude > MovementInputThreshold)
             {
-                horizontalMovement.Normalize();
+                transform.rotation = Quaternion.LookRotation(horizontalMovement);
             }
 
             Vector3 velocity = horizontalMovement * moveSpeed;
@@ -125,7 +134,10 @@ namespace LowPolyGame.Gameplay.Character
             if ((collisionFlags & CollisionFlags.Above) != 0 && VerticalVelocity > 0f)
             {
                 VerticalVelocity = 0f;
+                velocity.y = VerticalVelocity;
             }
+
+            CurrentVelocity = velocity;
         }
     }
 }

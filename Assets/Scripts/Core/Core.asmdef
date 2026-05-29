@@ -1,7 +1,9 @@
 {
     "name": "LowPolyGame.Core",
     "rootNamespace": "LowPolyGame.Core",
-    "references": [],
+    "references": [
+        "Cinemachine"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

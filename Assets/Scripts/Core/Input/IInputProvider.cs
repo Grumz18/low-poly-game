@@ -6,6 +6,8 @@ namespace LowPolyGame.Core.Input
     {
         Vector2 Movement { get; }
 
+        Vector3 MovementDirection { get; }
+
         bool JumpPressed { get; }
 
         bool JumpReleased { get; }
